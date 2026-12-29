@@ -1,4 +1,3 @@
-
 from pyrogram import filters
 from pyrogram.enums import ButtonStyle
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
@@ -39,7 +38,7 @@ async def start(_, msg):
         [
             InlineKeyboardButton(
                 text="˹sᴜᴘᴘᴏʀᴛ˼",
-                url="https://t.me/AURATIEMEMOIR",
+                url="https://t.me/+6W9KV-Y5n5I0Yzc1",
                 style=ButtonStyle.PRIMARY,
             ),
             InlineKeyboardButton(
