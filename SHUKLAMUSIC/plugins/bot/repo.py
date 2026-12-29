@@ -1,3 +1,4 @@
+
 from pyrogram import filters
 from pyrogram.enums import ButtonStyle
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
@@ -6,31 +7,29 @@ from config import BOT_USERNAME
 from SHUKLAMUSIC.utils.errors import capture_err
 import httpx
 
-# ── emoji_2e47b_by_TgEmodziBot pack IDs ──
-_E_STAR   = 6073519257637884127   # 🌟
-_E_HEART  = 6071046056555058251   # ❤️
-_E_SPARK  = 6073301180673430006   # ✨
-_E_GLOW   = 6073456529640525999   # 🤩
-_E_FLOWER = 6073145973440253945   # 🌸
-_E_LOVE   = 6073518286975276048   # 💗
-_E_RIBBON = 6070857967052263096   # 🎀
-_E_ROSE   = 6073547170630341250   # 🌹
-_E_RIGHT  = 6073261718513913664   # ➡️
-_E_BOUQ   = 6073117703965511893   # 💐
 
-def e(eid, fb):
-    return f'<emoji id={eid}>{fb}</emoji>'
+# ── AURAVXX × MUSIC EMOJIS ──
+_E_CROWN = "♛"
+_E_BLACK = "🖤"
+_E_ROSE = "🥀"
+_E_SPARK = "✨"
+_E_MUSIC = "🎧"
+_E_DIAMOND = "💎"
+_E_MOON = "🌙"
+
 
 start_txt = (
-    f"{e(_E_STAR,'🌟')} {e(_E_GLOW,'🤩')} <b>𝐀ʟɪsᴀ ꭙ 𝐌ᴜꜱɪᴄ ♪˼✨ | 𝛅 ᥲ s 𝛖 𝛋 ᴇ ࿐</b> {e(_E_GLOW,'🤩')} {e(_E_STAR,'🌟')}\n\n"
-    f"{e(_E_SPARK,'✨')} ʙᴀᴅᴀ ᴀᴀʏᴀ ʙᴏᴛ sᴛᴀᴛs ᴅᴇᴋʜɴᴇ,\n"
-    f"{e(_E_LOVE,'💗')} ᴘᴀʜʟᴇ ᴀᴘɴɪ ʟɪɢᴇ ᴋᴇ sᴛᴀᴛs sᴜᴅʜᴀʀ ᴊᴀᴀᴋᴇ !\n\n"
-    f"<pre>||{e(_E_RIGHT,'➡️')} ᴜᴩᴛɪᴍᴇ       :  𝟷ʜ:𝟹𝟺ᴍ:𝟻𝟺s\n"
-    f"{e(_E_RIGHT,'➡️')} sᴛᴏʀᴀɢᴇ      :  𝟸𝟽.𝟺%\n"
-    f"{e(_E_RIGHT,'➡️')} ᴄᴩᴜ ʟᴏᴀᴅ    :  𝟷𝟷.𝟸%\n"
-    f"{e(_E_RIGHT,'➡️')} ʀᴀᴍ ᴜsᴇ     :  𝟷𝟽.𝟻%||</pre>\n\n"
-    f"{e(_E_ROSE,'🌹')} ᴘᴏᴡєʀєᴅ ʙʏ» <a href=\"https://t.me/Demon_x_coder_aura\">ᯓ꯭×𝓓ⲉⲙⲟ꯭ⲛ-֟፝.𓆪᭄ꪾ𑱟</a>\n"
-    f"{e(_E_BOUQ,'💐')} {e(_E_FLOWER,'🌸')} {e(_E_RIBBON,'🎀')} {e(_E_HEART,'❤️')}"
+    f"{_E_CROWN} {_E_SPARK} <b>𝐀𝐔𝐑𝐀𝐕𝐗𝐗 × 𝐌𝐔𝐒𝐈𝐂 ♪</b> {_E_DIAMOND}\n\n"
+    f"{_E_ROSE} ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴛʜᴇ ᴀᴜʀᴀ ᴡᴏʀʟᴅ!\n"
+    f"{_E_MUSIC} ʏᴏᴜʀ ᴍᴜsɪᴄ, ʏᴏᴜʀ ᴠɪʙᴇ, ʏᴏᴜʀ ᴀᴜʀᴀ.\n\n"
+    f"<pre>"
+    f"{_E_SPARK} ʙᴏᴛ sᴛᴀᴛᴜs : ᴏɴʟɪɴᴇ\n"
+    f"{_E_DIAMOND} ᴘʟᴀᴛғᴏʀᴍ   : ᴛᴇʟᴇɢʀᴀᴍ\n"
+    f"{_E_MUSIC} ᴍᴜsɪᴄ      : ᴇɴᴀʙʟᴇᴅ"
+    f"</pre>\n\n"
+    f"{_E_CROWN} ᴘᴏᴡᴇʀᴇᴅ ʙʏ "
+    f"<a href=\"https://t.me/sexuauratic\">𝐀𝐔𝐑𝐀𝐕𝐗𝐗</a>\n"
+    f"{_E_BLACK} {_E_ROSE} {_E_SPARK} {_E_MOON}"
 )
 
 
@@ -39,30 +38,27 @@ async def start(_, msg):
     buttons = [
         [
             InlineKeyboardButton(
-                text="˹sᴜᴘᴘᴏʀᴛ ɢʀᴏᴜᴘ˼",
-                url="https://t.me/AnimeWorld_pfp",
+                text="˹sᴜᴘᴘᴏʀᴛ˼",
+                url="https://t.me/AURATIEMEMOIR",
                 style=ButtonStyle.PRIMARY,
-                icon_custom_emoji_id=_E_STAR,
             ),
             InlineKeyboardButton(
                 text="˹ᴜᴩᴅᴀᴛᴇs˼",
-                url="https://t.me/ll_ABOUT_SASUKE_ll",
+                url="https://t.me/AURATIEMEMOIR",
                 style=ButtonStyle.SUCCESS,
-                icon_custom_emoji_id=_E_FLOWER,
             ),
         ],
         [
             InlineKeyboardButton(
-                text="𝛅 ᥲ s 𝛖 𝛋 ᴇ ࿐",
-                url="https://t.me/sasuke_qt",
+                text="♛ ᴅᴇᴠᴇʟᴏᴘᴇʀ",
+                url="https://t.me/sexuauratic",
                 style=ButtonStyle.DANGER,
-                icon_custom_emoji_id=_E_GLOW,
             ),
         ],
     ]
 
     await msg.reply_photo(
-        photo="https://d.uguu.se/nGpQVVqm.jpg",
+        photo="https://files.catbox.moe/w707vp.jpg",
         caption=start_txt,
         reply_markup=InlineKeyboardMarkup(buttons),
     )
