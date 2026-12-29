@@ -42,17 +42,17 @@ from strings import get_string
 # ================================
 #        DATABASE SETUP
 # ================================
-welcome_db = db.welcome_config 
+welcome_db = db.welcome_config
 
 YUMI_PICS = [
-"https://n.uguu.se/DlpFAoxS.jpg",
-"https://d.uguu.se/jtBiNkmc.jpg",
-"https://d.uguu.se/KwggKBlJ.jpg",  
-
+    "https://files.catbox.moe/ea2m2c.jpg",
+    "https://d.uguu.se/jtBiNkmc.jpg",
+    "https://d.uguu.se/KwggKBlJ.jpg",
 ]
 
 GREET = [
-    "💞", "🥂", "🔍", "🧪", "🥂", "⚡️", "🔥",
+    "🫩", "😐", "🥀", "😭", "🤩", "🫪", "😮‍💨",
+    "🙂‍↕️", "🫠", "🙂", "🤧", "🌚", "🎃",
 ]
 
 async def delete_sticker_after_delay(message, delay):
@@ -62,7 +62,6 @@ async def delete_sticker_after_delay(message, delay):
 # ================================
 #      SET WELCOME COMMANDS
 # ================================
-# Yahan maine filter change karke aapki ID laga di hai (Ping jaisa)
 @app.on_message(filters.command(["setwelcome_dm", "setwelcome_grp"]) & filters.user(7553434931))
 async def set_welcome_msg(client, message):
     cmd = message.command[0].lower()
@@ -80,22 +79,20 @@ async def set_welcome_msg(client, message):
         )
         return
 
-    # Extract Text (Preserving HTML for Premium Emojis)
     try:
         if message.reply_to_message:
             new_msg = message.reply_to_message.text.html or message.reply_to_message.caption.html
         else:
             new_msg = message.text.html.split(None, 1)[1]
     except (IndexError, AttributeError):
-         return await message.reply_text("❌ Text extract nahi kar paya. Dobara try karein.")
+        return await message.reply_text("❌ Text extract nahi kar paya. Dobara try karein.")
 
-    # Save to Database
     await welcome_db.update_one(
         {"_id": msg_type},
         {"$set": {"message": new_msg}},
         upsert=True
     )
-    
+
     await message.reply_text(f"✅ <b>{msg_type.replace('_', ' ').upper()} message has been set!</b>")
 
 
@@ -120,10 +117,9 @@ async def reset_welcome_msg(client, message):
 # Helper to get welcome text
 async def get_welcome_caption(msg_type, default_text, user, bot, chat=None):
     data = await welcome_db.find_one({"_id": msg_type})
-    
+
     if data and "message" in data:
         text = data["message"]
-        # Replace Placeholders
         text = text.replace("{name}", user.first_name)
         text = text.replace("{mention}", user.mention)
         text = text.replace("{username}", f"@{user.username}" if user.username else "No Username")
@@ -131,7 +127,7 @@ async def get_welcome_caption(msg_type, default_text, user, bot, chat=None):
         if chat:
             text = text.replace("{chat_name}", chat.title)
         return text
-    
+
     return default_text
 
 # ================================
@@ -140,16 +136,15 @@ async def get_welcome_caption(msg_type, default_text, user, bot, chat=None):
 @app.on_message(filters.command(["start"]) & filters.private & ~BANNED_USERS)
 @LanguageStart
 async def start_pm(client, message: Message, _):
-    
+
     # --- REACTION START ---
     try:
-        await message.react(emoji="😘")
+        await message.react(emoji="🫩")
     except Exception:
         pass
     # --- REACTION END ---
 
     # --- ANIMATION START ---
-    # Step 1 — Send 2 premium emojis from radhamusicbot1_by_TgEmojis_bot
     emoji_splash = await message.reply_text(
         '<emoji id=5857427272448876539>🤩</emoji>  <emoji id=5854711294044677474>🤩</emoji>'
     )
@@ -161,19 +156,19 @@ async def start_pm(client, message: Message, _):
     await add_served_user(message.from_user.id)
 
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴅɪηɢ ᴅᴏηɢ.❤️‍🔥</b>")
+    await loading_1.edit_text("<b>ɢᴇᴛ ʀᴇᴀᴅʏ... 😮‍💨</b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴅɪηɢ ᴅᴏηɢ..❤️‍🔥</b>")
+    await loading_1.edit_text("<b>ɢᴇᴛ ʀᴇᴀᴅʏ... 😮‍💨</b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴅɪηɢ ᴅᴏηɢ...❤️‍🔥</b>")
+    await loading_1.edit_text("<b>ɢᴇᴛ ʀᴇᴀᴅʏ... 😮‍💨</b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴀʟɪsᴀ</b>")
+    await loading_1.edit_text("<b>𝑨𝒖𝒓𝒂𝒗𝒙𝒙</b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴀʟɪsᴀ × </b>")
+    await loading_1.edit_text("<b>𝑨𝒖𝒓𝒂𝒗𝒙𝒙 × </b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴀʟɪsᴀ × ᴍᴜsɪᴄ ♪</b>")
+    await loading_1.edit_text("<b>𝑨𝒖𝒓𝒂𝒗𝒙𝒙 × ᴍᴜsɪᴄ ♪</b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>sᴛᴧʀᴛed!🥀</b>")
+    await loading_1.edit_text("<b>ʟᴇᴛ's ɢᴏ! 🥀</b>")
     await asyncio.sleep(0.1)
     await loading_1.delete()
     # --- ANIMATION END ---
@@ -183,7 +178,7 @@ async def start_pm(client, message: Message, _):
         if name[0:4] == "help":
             keyboard = help_pannel(_)
             await message.reply_video(
-                "https://files.catbox.moe/0lz6ue.mp4",
+                "https://files.catbox.moe/vsc1m5.mp4",
                 caption=_["help_1"].format(config.SUPPORT_CHAT),
                 reply_markup=keyboard,
             )
@@ -194,6 +189,7 @@ async def start_pm(client, message: Message, _):
             query = str(name).replace("info_", "", 1)
             query = f"https://www.youtube.com/watch?v={query}"
             video_url = query
+
             def _fetch_yt_info():
                 opts = {
                     "quiet": True,
@@ -203,6 +199,7 @@ async def start_pm(client, message: Message, _):
                 }
                 with yt_dlp.YoutubeDL(opts) as ydl:
                     return ydl.extract_info(video_url, download=False) or {}
+
             loop = asyncio.get_event_loop()
             info = await loop.run_in_executor(None, _fetch_yt_info)
             title = info.get("title") or "Unknown"
@@ -252,26 +249,24 @@ async def start_pm(client, message: Message, _):
         served_chats = len(await get_served_chats())
         served_users = len(await get_served_users())
         UP, CPU, RAM, DISK = await bot_sys_stats()
-        
-        # --- GET CUSTOM OR DEFAULT CAPTION ---
+
         default_caption = _["start_2"].format(
             message.from_user.mention, app.mention, UP, DISK, CPU, RAM, served_users, served_chats
         )
-        
-        # Checking DB for Custom DM Message
+
         final_caption = await get_welcome_caption(
-            "welcome_dm", 
-            default_caption, 
-            message.from_user, 
+            "welcome_dm",
+            default_caption,
+            message.from_user,
             await client.get_me()
         )
 
         await message.reply_video(
-            "https://files.catbox.moe/0lz6ue.mp4",
+            "https://files.catbox.moe/vsc1m5.mp4",
             caption=final_caption,
             reply_markup=InlineKeyboardMarkup(out),
         )
-        
+
         if await is_on_off(2):
             await app.send_message(
                 chat_id=config.LOGGER_ID,
@@ -286,27 +281,26 @@ async def start_pm(client, message: Message, _):
 async def start_gp(client, message: Message, _):
     # --- REACTION START ---
     try:
-        await message.react(emoji="😘")
+        await message.react(emoji="🫩")
     except Exception:
         pass
     # --- REACTION END ---
-    
+
     out = start_panel(_)
     uptime = int(time.time() - _boot_)
-    
-    # --- GET CUSTOM OR DEFAULT CAPTION ---
+
     default_caption = _["start_1"].format(app.mention, get_readable_time(uptime))
-    
+
     final_caption = await get_welcome_caption(
-        "welcome_group", 
-        default_caption, 
-        message.from_user, 
+        "welcome_group",
+        default_caption,
+        message.from_user,
         await client.get_me(),
         message.chat
     )
 
     await message.reply_video(
-        "https://files.catbox.moe/0lz6ue.mp4",
+        "https://files.catbox.moe/vsc1m5.mp4",
         caption=final_caption,
         reply_markup=InlineKeyboardMarkup(out),
     )
@@ -342,25 +336,24 @@ async def welcome(client, message: Message):
                     return await app.leave_chat(message.chat.id)
 
                 out = start_panel(_)
-                
-                # --- GET CUSTOM OR DEFAULT CAPTION ---
+
                 default_caption = _["start_3"].format(
                     message.from_user.mention,
                     app.mention,
                     message.chat.title,
                     app.mention,
                 )
-                
+
                 final_caption = await get_welcome_caption(
-                    "welcome_group", 
-                    default_caption, 
-                    member, # Passing the new member object
+                    "welcome_group",
+                    default_caption,
+                    member,
                     await client.get_me(),
                     message.chat
                 )
 
                 await message.reply_video(
-                    "https://files.catbox.moe/0lz6ue.mp4",
+                    "https://files.catbox.moe/vsc1m5.mp4",
                     caption=final_caption,
                     reply_markup=InlineKeyboardMarkup(out),
                 )
