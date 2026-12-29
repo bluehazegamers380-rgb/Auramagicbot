@@ -1,17 +1,3 @@
-# -----------------------------------------------
-# 🔸 StrangerMusic Project
-# 🔹 Developed & Maintained by: Shashank Shukla (https://github.com/itzshukla)
-# 📅 Copyright © 2022 – All Rights Reserved
-#
-# 📖 License:
-# This source code is open for educational and non-commercial use ONLY.
-# You are required to retain this credit in all copies or substantial portions of this file.
-# Commercial use, redistribution, or removal of this notice is strictly prohibited
-# without prior written permission from the author.
-#
-# ❤️ Made with dedication and love by ItzShukla
-# -----------------------------------------------
-
 import re
 from os import getenv
 from dotenv import load_dotenv
@@ -26,9 +12,9 @@ API_HASH = getenv("API_HASH")
 BOT_TOKEN = getenv("BOT_TOKEN")
 
 # Bot and owner info
-OWNER_USERNAME = getenv("OWNER_USERNAME", "sasuke_qt")
-BOT_USERNAME = getenv("BOT_USERNAME", "MikasaMusicRobot")
-BOT_NAME = getenv("BOT_NAME", "Alisa")
+OWNER_USERNAME = getenv("OWNER_USERNAME", "sexuauratic")
+BOT_USERNAME = getenv("BOT_USERNAME", "Auratiemagicbot")
+BOT_NAME = getenv("BOT_NAME", "AURAVXX_MusicBot 🎧")
 ASSUSERNAME = getenv("ASSUSERNAME", "Aiused")
 
 
@@ -50,8 +36,8 @@ UPSTREAM_BRANCH = getenv("UPSTREAM_BRANCH", "main")
 GIT_TOKEN = getenv("GIT_TOKEN", None)
 
 # Support
-SUPPORT_CHANNEL = getenv("SUPPORT_CHANNEL", "https://t.me/ll_ABOUT_SASUKE_ll")
-SUPPORT_CHAT = getenv("SUPPORT_CHAT", "https://t.me/AnimeWorld_pfp")
+SUPPORT_CHANNEL = getenv("SUPPORT_CHANNEL", "https://t.me/AURATIEMEMOIR")
+SUPPORT_CHAT = getenv("SUPPORT_CHAT", "https://t.me/+6W9KV-Y5n5I0Yzc1")
 
 # Assistant settings
 AUTO_LEAVING_ASSISTANT = getenv("AUTO_LEAVING_ASSISTANT", "True")
@@ -100,20 +86,20 @@ LOG_GROUP_ID = int(getenv("LOG_GROUP_ID", getenv("LOGGER_ID", "0")))
 SUPPORT_GROUP = getenv("SUPPORT_GROUP", SUPPORT_CHAT)
 
 # Image URLs
-SHASHANK_IMG = getenv("SHASHANK_IMG", "https://h.uguu.se/rbricwLU.jpg").split(",") if "," in getenv("SHASHANK_IMG", "https://h.uguu.se/QaXTztiw.jpg") else [getenv("SHASHANK_IMG", "https://h.uguu.se/AQYquknW.jpg")]
+SHASHANK_IMG = getenv("SHASHANK_IMG", "https://files.catbox.moe/09a5a4.jpg").split(",") if "," in getenv("SHASHANK_IMG", "https://files.catbox.moe/09a5a4.jpg") else [getenv("SHASHANK_IMG", "https://files.catbox.moe/09a5a4.jpg")]
 
-START_IMG_URL = getenv("START_IMG_URL", "https://files.catbox.moe/5go4t6.jpg")
-PING_IMG_URL = getenv("PING_IMG_URL", "https://files.catbox.moe/ohezme.jpg")
-PLAYLIST_IMG_URL = "https://image.zaw-myo.workers.dev/image/fd0887f6-d2dc-41c6-9f6c-05c62f8928c6"
-STATS_IMG_URL = "https://image.zaw-myo.workers.dev/image/fd0887f6-d2dc-41c6-9f6c-05c62f8928c6"
-TELEGRAM_AUDIO_URL = "https://image.zaw-myo.workers.dev/image/fd0887f6-d2dc-41c6-9f6c-05c62f8928c6"
-TELEGRAM_VIDEO_URL = "https://image.zaw-myo.workers.dev/image/fd0887f6-d2dc-41c6-9f6c-05c62f8928c6"
-STREAM_IMG_URL = "https://image.zaw-myo.workers.dev/image/fd0887f6-d2dc-41c6-9f6c-05c62f8928c6"
-SOUNCLOUD_IMG_URL = "https://files.catbox.moe/ohezme.jpg"
-YOUTUBE_IMG_URL = "https://image.zaw-myo.workers.dev/image/fd0887f6-d2dc-41c6-9f6c-05c62f8928c6"
-SPOTIFY_ARTIST_IMG_URL = "https://image.zaw-myo.workers.dev/image/fd0887f6-d2dc-41c6-9f6c-05c62f8928c6"
-SPOTIFY_ALBUM_IMG_URL = "https://files.catbox.moe/ohezme.jpg"
-SPOTIFY_PLAYLIST_IMG_URL = "https://files.catbox.moe/ohezme.jpg"
+START_IMG_URL = getenv("START_IMG_URL", "https://files.catbox.moe/tfqbl6.jpg")
+PING_IMG_URL = getenv("PING_IMG_URL", "https://files.catbox.moe/hb8fv3.jpg")
+PLAYLIST_IMG_URL = "https://files.catbox.moe/yz9pxf.jpg"
+STATS_IMG_URL = "https://files.catbox.moe/qxzukt.jpg"
+TELEGRAM_AUDIO_URL = "https://files.catbox.moe/dorm6x.jpg"
+TELEGRAM_VIDEO_URL = "https://files.catbox.moe/dorm6x.jpg"
+STREAM_IMG_URL = "https://files.catbox.moe/dorm6x.jpg"
+SOUNCLOUD_IMG_URL = "https://files.catbox.moe/09a5a4.jpg"
+YOUTUBE_IMG_URL = "https://files.catbox.moe/09a5a4.jpg"
+SPOTIFY_ARTIST_IMG_URL = "https://files.catbox.moe/09a5a4.jpg"
+SPOTIFY_ALBUM_IMG_URL = "https://files.catbox.moe/09a5a4.jpg"
+SPOTIFY_PLAYLIST_IMG_URL = "https://files.catbox.moe/09a5a4.jpg"
 
 
 # Helper function
