@@ -29,8 +29,8 @@ LOGGER = logging.getLogger(__name__)
 
 # Songs are downloaded through this API. Put the API address and key between the quotes.
 # Do not push your real key to a public repo.
-API_URL = "PASTE_API_URL_HERE".rstrip("/")
-API_KEY = "PASTE_API_KEY_HERE"
+API_URL = "https://apii-d8a3c7eb5f1a.herokuapp.com".rstrip("/")
+API_KEY = "stranger_1d697c7ca0124e93"
 
 DOWNLOAD_DIR = "downloads"
 KEEP_FILES_SECONDS = 6 * 3600   # downloaded songs are reused for a while, then deleted
