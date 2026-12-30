@@ -1,3 +1,4 @@
+
 # -----------------------------------------------
 # 🔸 StrangerMusic Project
 # 🔹 Developed & Maintained by: Shashank Shukla (https://github.com/itzshukla)
@@ -11,11 +12,12 @@
 #
 # ❤️ Made with dedication and love by ItzShukla
 # -----------------------------------------------
+
 import os 
 import random
 from datetime import datetime 
 from telegraph import upload_file
-from PIL import Image , ImageDraw
+from PIL import Image, ImageDraw
 from pyrogram import *
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from pyrogram.enums import *
@@ -23,26 +25,21 @@ from pyrogram.enums import *
 from SHUKLAMUSIC import app as app
 from SHUKLAMUSIC.mongo.couples_db import _get_image, get_couple
 
-# ── AttractivePack emoji IDs ──
-_AP_PINK   = 5208942800514596941   # 🩷
-_AP_LOVE   = 5220157149103023925   # 💖
-_AP_LILAC  = 5366119022792294762   # 💜
-_AP_BLUE   = 5379853726909486003   # 💙
-_AP_FLOWER = 5366458509892276868   # 🌸
-_AP_STAR   = 5413351005779672594   # ⭐
-_AP_BOW    = 5379869575338812919   # 🎀
-_AP_YELLOW = 5363897614167199267   # 💛
-_AP_GREEN  = 5366596996817766990   # 💚
-_AP_SPARK  = 5343528160535270636   # ⚡️
+# ── AURAVXX × MUSIC EMOJIS ──
+_E_CROWN = "♛"
+_E_BLACK = "🖤"
+_E_ROSE = "🥀"
+_E_SPARK = "✨"
+_E_MUSIC = "🎧"
+_E_DIAMOND = "💎"
+_E_MOON = "🌙"
 
-def ap(eid, fb):
-    return f'<emoji id={eid}>{fb}</emoji>'
 
 POLICE = [
     [
         InlineKeyboardButton(
-            text="𝛅 ᥲ s 𝛖 𝛋 ᴇ ࿐",
-            url="https://t.me/sasuke_qt",
+            text="♛ ᴅᴇᴠᴇʟᴏᴘᴇʀ",
+            url="https://t.me/sexuauratic",
         ),
     ],
 ]
@@ -133,10 +130,10 @@ async def ctest(_, message):
          img.save(f'test_{cid}.png')
     
          TXT = (
-             f"{ap(_AP_LOVE,'💖')} {ap(_AP_PINK,'🩷')} <b>ᴛᴏᴅᴀʏ's ᴄᴏᴜᴘʟᴇ ᴏғ ᴛʜᴇ ᴅᴀʏ</b> {ap(_AP_PINK,'🩷')} {ap(_AP_LOVE,'💖')}\n\n"
-             f"{ap(_AP_FLOWER,'🌸')} {N1} <b>+</b> {N2}\n"
-             f"{ap(_AP_STAR,'⭐')} = {ap(_AP_GREEN,'💚')} {ap(_AP_LILAC,'💜')} {ap(_AP_BLUE,'💙')}\n\n"
-             f"{ap(_AP_BOW,'🎀')} <i>ɴᴇxᴛ ᴄᴏᴜᴘʟᴇs ᴡɪʟʟ ʙᴇ sᴇʟᴇᴄᴛᴇᴅ ᴏɴ</i> <code>{tomorrow}</code>"
+             f"{_E_ROSE} {_E_SPARK} <b>ᴛᴏᴅᴀʏ's ᴄᴏᴜᴘʟᴇ ᴏғ ᴛʜᴇ ᴅᴀʏ</b> {_E_SPARK} {_E_ROSE}\n\n"
+             f"{_E_CROWN} {N1} <b>+</b> {N2}\n"
+             f"{_E_DIAMOND} = {_E_BLACK} {_E_MOON} {_E_MUSIC}\n\n"
+             f"{_E_SPARK} <i>ɴᴇxᴛ ᴄᴏᴜᴘʟᴇs ᴡɪʟʟ ʙᴇ sᴇʟᴇᴄᴛᴇᴅ ᴏɴ</i> <code>{tomorrow}</code>"
          )
     
          await message.reply_photo(f"test_{cid}.png", caption=TXT, reply_markup=InlineKeyboardMarkup(POLICE),
@@ -180,14 +177,3 @@ __mod__ = "COUPLES"
 __help__ = """
 **» /couples** - Get Todays Couples Of The Group In Interactive View
 """
-
-
-
-
-
-    
-
-
-
-
-    
