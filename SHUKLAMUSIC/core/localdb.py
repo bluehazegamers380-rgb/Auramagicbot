@@ -113,6 +113,13 @@ class _Collection:
     def __init__(self, name):
         self.name = name
 
+    def __getattr__(self, item):
+        if item.startswith("__"):
+            raise AttributeError(item)
+        return _Collection(f"{self.name}.{item}")
+
+    __getitem__ = __getattr__
+
     @property
     def docs(self):
         return _data.setdefault(self.name, [])
@@ -175,6 +182,16 @@ class _Database:
         return _Collection(f"{self._name}.{item}")
 
     __getitem__ = __getattr__
+
+    async def command(self, name, *args, **kwargs):
+        cols = [v for k, v in _data.items() if k.startswith(self._name + ".")]
+        size = os.path.getsize(DB_FILE) if os.path.exists(DB_FILE) else 0
+        return {
+            "dataSize": size,
+            "storageSize": size,
+            "collections": len(cols),
+            "objects": sum(len(c) for c in cols),
+        }
 
 
 class AsyncIOMotorClient:
