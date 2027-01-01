@@ -24,6 +24,13 @@ if not MONGO_DB_URI:
     )
     exit(1)
 
+if "<" in MONGO_DB_URI or ">" in MONGO_DB_URI:
+    LOGGER(__name__).error(
+        "MONGO_DB_URI still has a <placeholder>. Paste the real connection "
+        "string from MongoDB Atlas."
+    )
+    exit(1)
+
 try:
     _mongo_async_ = AsyncIOMotorClient(MONGO_DB_URI)
     mongodb = _mongo_async_.Anon
