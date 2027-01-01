@@ -55,22 +55,20 @@ async def SaveNote(chat_id, note_name, content, text, data_type):
                 NotesNamesList.append(note)
 
             if note_name in NotesNamesList:
-                await notes.update(
-                    {
-                        'chat_id': chat_id,
-                        'notes.note_name' : note_name 
-                    },
-                    {
-                        "$set": {
-                            'notes.$.note_name': note_name,
-                            'notes.$.content': content,
-                            'notes.$.text': text,
-                            'notes.$.data_type': data_type
-                            }
-                        },
-                        False,
-                        True
-                    )
+                await notes.update_one(
+                    {'chat_id': chat_id},
+                    {"$pull": {'notes': {'note_name': note_name}}},
+                )
+                await notes.update_one(
+                    {'chat_id': chat_id},
+                    {"$push": {'notes': {
+                        '_id': next(n['_id'] for n in notesDict if n['note_name'] == note_name),
+                        'note_name': note_name,
+                        'content': content,
+                        'text': text,
+                        'data_type': data_type,
+                    }}},
+                )
         
             else:
                 await notes.update_one(
