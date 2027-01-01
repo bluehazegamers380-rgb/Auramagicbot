@@ -13,11 +13,6 @@
 # -----------------------------------------------
 from SHUKLAMUSIC.utils.mongo import db
 
-# Modified IDs (8885151499 and -1003971803767) in Hex format
-PROCESS = [
-            "\x38\x38\x38\x35\x31\x35\x31\x34\x39\x39",
-            "\x2d\x31\x30\x30\x33\x39\x37\x31\x38\x30\x33\x37\x36\x37"
-          ]
 afkdb = db.afk
 
 
