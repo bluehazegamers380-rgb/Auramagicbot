@@ -12,7 +12,7 @@
 # ❤️ Made with dedication and love by ItzShukla
 # -----------------------------------------------
 from typing import Dict, Union
-from motor.motor_asyncio import AsyncIOMotorClient as MongoCli
+from SHUKLAMUSIC.core.localdb import AsyncIOMotorClient as MongoCli
 from config import MONGO_DB_URI
 
 mongo = MongoCli(MONGO_DB_URI)
